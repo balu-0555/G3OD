@@ -8,3 +8,4 @@ Read MVP.md, VALIDATION.md and EVIDENCE.md before changing scope. Product planni
 - Run relevant checks from VALIDATION.md and report what actually ran. Include a failing seed or reproduction steps for defects.
 - Record meaningful decisions, prompts, model and effort settings when visible, outcomes and limitations. Never infer hidden settings. Keep credentials, redemption links and participant identities out of public files.
 - Before release, verify the packaged workflow on the reference machine and attach evidence to the tested revision.
+- Keep hardware tests brief and capped at 30 FPS on this laptop. Check CPU, GPU and available RAM before and during benchmarks. Stop early on resource pressure or missing counters. Prefer CPU-only regression checks.

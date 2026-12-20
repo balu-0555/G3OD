@@ -3,3 +3,4 @@
 *.uid
 *.tmp
 Woodland.glb
+local-*

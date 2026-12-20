@@ -1,0 +1,11 @@
+# G3OD · Generative 3D On Demand
+
+An offline-first procedural asset and environment workstation in development for independent game developers and students. This repository currently contains feasibility experiments and research. The editor and release are pending.
+
+![Fern Hollow woodland experiment](experiments/woodland/trail.png)
+
+## Try the woodland experiment
+
+With Node 24 installed, run `node experiments/woodland/check.mjs` from the repository root. This runs CPU checks and generates `experiments/woodland/Woodland.glb` locally. Import the file into Godot 4.5.1 or open it in a GLB viewer. No dependency installation or GPU benchmark is needed to generate it.
+
+Read the [woodland report](experiments/woodland/README.md), [single tree and grove tests](experiments/grove/README.md), [technical evaluation](FEASIBILITY.md), [requirements](MVP.md), [validation plan](VALIDATION.md) and [development evidence](EVIDENCE.md).

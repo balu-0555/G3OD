@@ -39,7 +39,7 @@ Local Codex turn context and event counters became available during the experime
 | Discovery | 08:44:14–08:46:44 | 119226 | 111316 | 3878 | 123104 |
 | Planning | 08:55:50–08:59:03 | 340243 | 323626 | 8826 | 349069 |
 | Source review | 09:02:25–09:08:10 | 1286545 | 1251061 | 18661 | 1305206 |
-| Grove | 09:14:12–ongoing | pending | pending | pending | pending |
+| Grove | 09:14:12–09:27:00 | 3119626 | 3063138 | 30686 | 3150312 |
 
 Keep the redacted transcript snapshot outside Git. Refresh after the current response and before submission. Distinguish actual model settings from proposed future effort choices. Keep public prompts, responses, timestamps, usage, capability evidence and result links. Exclude system instructions, private reasoning, raw tool payloads and identifiers. Check redactions and file size manually before upload.
 
@@ -55,6 +55,14 @@ Keep the redacted transcript snapshot outside Git. Refresh after the current res
 | Document | Reproduction steps and original prompt records | Release instructions |
 | Ship | Pending | Publish reviewed source, runnable release and test fresh setup |
 | Automate | Repeatable local checks | Establish and demonstrate repeatable release checks or CI |
+
+## 05 · Woodland, review and automation
+
+20 December 2026, started 09:32:16 UTC. Founder excerpt — “Focus on visual quality, natural scattering, independent regeneration and performance on our hardware.” Model gpt-6.3-astra, low effort per local session context. No delegated agents. Final counters pending. Codex used local source inspection, generation, Node regression checks, Godot rendering, image inspection, PowerShell performance counters and Git. See [report, raw records and limitations](experiments/woodland/README.md).
+
+The founder identified GPU saturation during the original run. Verified exit, documented the 99% peak and added a guarded 30 FPS test. A subsequent short run peaked at 20% for Godot’s busiest engine. The CPU-only check command automates replay, rerolls, clearance and repeated export. Product shipping and user trials remain open.
+
+The public history uses a GitHub no-reply address. Original local commits 81e7073, 704688d and 7497285 map to 95c9809, d5fc37c and 1427fb6 with identical trees, subjects and timestamps. The original history and private evidence transcript stay local.
 
 ## Future entries
 

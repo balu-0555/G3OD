@@ -7,6 +7,7 @@ var groups = {}
 var startup = Time.get_ticks_msec()
 
 func _initialize():
+    Engine.max_fps = 30
     call_deferred("run")
 
 func load_scene():
@@ -86,14 +87,14 @@ func benchmark():
     await RenderingServer.frame_post_draw
     var report={"gpu":RenderingServer.get_video_adapter_name(),"first_frame_ms":Time.get_ticks_msec()-startup,
         "resolution":str(root.size),"runs":[]}
-    for i in 60:
+    for i in 12:
         await RenderingServer.frame_post_draw
-    for k in 3:
+    for k in 1:
         var samples=[]
         var start=Time.get_ticks_usec()
         var prev=start
-        while prev-start<60000000:
-            orbit(TAU*(prev-start)/60000000.0)
+        while prev-start<10000000:
+            orbit(TAU*(prev-start)/10000000.0)
             await RenderingServer.frame_post_draw
             var now=Time.get_ticks_usec()
             samples.append(now-prev)
@@ -105,4 +106,4 @@ func benchmark():
             "render_memory_bytes":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED)}
         print("FPS ",stats.fps," p95 ",stats.p95_ms)
         report.runs.append(stats)
-        FileAccess.open("res://timing.json",FileAccess.WRITE).store_string(JSON.stringify(report))
+        FileAccess.open("res://local-timing.json",FileAccess.WRITE).store_string(JSON.stringify(report))
