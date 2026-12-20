@@ -35,6 +35,22 @@
   <p id="walkHint">WASD to walk · Drag to look around</p>
  </div>
  <aside id="director">
+  <div class="switch"><button id="directTab">Direct shot</button><button id="buildTab">Build here</button></div>
+  <section id="buildPane" hidden>
+   <h1>Place an asset</h1>
+   <p>Choose a brush, then click the ground. Drag to look around.</p>
+   <label id="protectLabel"><input type="checkbox" id="protect" checked> Protect trail and clearing</label>
+   <div id="brushes"></div>
+   <button id="draftBrush" class="outline wide">Use Asset Studio draft</button>
+   <button id="pick" class="primary wide">Select an object</button>
+   <div id="objectActions" hidden>
+    <h3 id="pickedName"></h3>
+    <div class="row"><button id="relocate" class="outline">Move</button><button id="clone" class="outline">Copy</button><button id="erase" class="outline">Delete</button></div>
+   </div>
+   <button id="undoPOV" class="wide">Undo edit</button>
+   <p id="buildStatus" role="status"></p>
+  </section>
+  <section id="shotPane">
   <h3>Scene director</h3>
   <h1>One shot</h1>
   <p>Walk to a viewpoint, aim, then save that end of the shot.</p>
@@ -50,7 +66,9 @@
   <label class="row">Duration <select id="duration"><option value="3">3 seconds</option><option value="6" selected>6 seconds</option><option value="10">10 seconds</option></select></label>
   <button id="defaults" class="wide">Restore demo shot</button>
   <p>Preview only · The map stays unchanged.</p>
+  </section>
  </aside>
+ <div id="buildBar" hidden><b id="buildMode">Select</b><span id="placeHelp">Click an object to move it</span></div>
  <div id="timeline">
   <button id="play" class="primary">▶ Play shot</button>
   <input type="range" id="time" aria-label="Shot playhead" min="0" max="1000" value="0">
@@ -59,10 +77,14 @@
 </section>
 <footer><span><i></i>Offline prototype</span><span id="hint" role="status"></span><button id="reset">Reset demo</button></footer>
 <dialog id="modal"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="sheet"></div></dialog>
+<script>
+if(location.search==='?check')window.addEventListener('error',event=>document.title='ERROR '+event.message+' '+event.lineno)
+</script>
 <script src="fixtures.js"></script>
 <script src="fox.js"></script>
 <script src="studio.js"></script>
 <script src="perspective.js"></script>
+<script src="build.js"></script>
 <script src="walk.js"></script>
 <script src="interaction.js"></script>
 </html>

@@ -1,6 +1,6 @@
 #walk{display:grid;grid-template-columns:minmax(0,1fr) 278px;grid-template-rows:minmax(0,1fr) 66px;min-height:0}
 #walk.clean{grid-template-columns:1fr;grid-template-rows:1fr}
-#walk.clean :is(#director,#pads,#walkHint,#timeline,#walkTools button:not(#clean)){display:none}
+#walk.clean :is(#buildBar,#director,#pads,#walkHint,#timeline,#walkTools button:not(#clean)){display:none}
 #walk.clean #clean{opacity:.32}
 #walk.clean #clean:hover{opacity:1}
 #screen{position:relative;overflow:hidden;background:#21323b}
@@ -24,6 +24,22 @@
 #director select{font:inherit;background:#121715;color:var(--ink);padding:9px;border-radius:6px;border:1px solid #465149}
 #actor{width:100%}
 #actorHelp{margin:8px 0 12px}
+#view{background:linear-gradient(#66a5cf,#f5e4bb 52%,#b5b982)}
+#view.twilight{background:linear-gradient(#263d69,#a48594 42%,#ebae84 60%,#54577a)}
+.switch,#brushes{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.switch{background:#111713;border-radius:9px;margin-bottom:18px;padding:4px}
+.switch button,#objectActions button{padding:8px 5px}
+.switch .active,#brushes .active{color:#192817;background:var(--lime)}
+#brushes{margin:12px 0;grid-template-columns:repeat(3,1fr)}
+#protectLabel{font-size:13px;line-height:2.2;color:var(--lime)}
+#protect{accent-color:var(--lime)}
+#brushes button{display:grid;gap:2px;background:#2c3430;font-size:12px;padding:6px 0}
+#brushes button:hover{box-shadow:inset 0 0 0 1px var(--lime)}
+#brushes canvas{width:52px;height:44px;margin:auto}
+#objectActions{margin-top:12px}
+#buildStatus{color:var(--lime)}
+#buildBar{display:flex;gap:18px;align-items:center;padding:12px 18px;color:#dce4dc;background:#1e2520}
+#buildMode{color:var(--lime)}
 #timeline{display:flex;align-items:center;gap:16px;padding:0 20px;background:#1c2120}
 #timeline input{margin:0;flex:1;min-width:40px}
 #timeline output{white-space:nowrap}

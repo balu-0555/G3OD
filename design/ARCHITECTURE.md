@@ -1,5 +1,13 @@
 # Product architecture proposal · 01
 
+## Revision 04 · Build from the camera
+
+The designer can alternate Build here and Direct shot without losing the viewpoint. A pointer drag turns the camera. A click intersects the ground plane in placement mode or finds the nearest double-sided triangle in selection mode. Move promotes a generated object to a locked override, retaining the existing orientation. The build tool works with the same temporary project records as the map. Manual placement can explicitly override the path guard. The procedural scatterer still observes the exclusions.
+
+Walking uses time-based damping and a capped speed of 2.65 m/s. Axis-separated footprint checks slide past solid objects. No terrain solver or physics engine is involved. The renderer caches a directional depth map per static revision, filters depth comparisons and changes ambient, sun and fog colours between day and dusk. Animation retains a cheaper contact patch. Large edits still rebuild all static geometry. Measure any stalls before deciding whether to split that cache into chunks.
+
+Prioritize a complete portable project round trip and export from the edited scene before expanding the asset catalogue. A real user should be able to place a tree from inside a scene, reload the project offline and import that exact tree and scene in Godot. The working experimental GLB files do not prove that workflow.
+
 ## Revision 03 · Edit the world, walk through it, direct a shot
 
 The founder expected first-person navigation and could not locate the short firefly effect. Navigation and shot design now share one perspective viewport. Angled and Plan remain editing modes. Dusk and persistent firefly controls appear on the initial walk screen. The interactive mockup remains separate from production.

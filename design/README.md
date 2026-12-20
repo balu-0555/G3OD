@@ -1,8 +1,18 @@
-# G3OD · Interactive design study 03
+# G3OD · Interactive design study 04
 
 Open [index.html](index.html) locally from the downloaded repository. Refresh any already open tab. No install, network connection or server required. Start from the sample, a blank 40 m square map or an asset draft. Projects returns to this screen. This prototype keeps one temporary project at a time. Reload clears it.
 
 ![Projects](home.png)
+
+## Place and move objects at eye level
+
+Choose **Walk inside → Build here**. The demo actor disappears while you edit. Placed actors are regular selectable objects. Changes go into the same temporary document as the map. Do not reload if you want to keep edits.
+
+1. Walk with WASD or the arrows. Drag to look around. Choose a brush or Use Asset Studio draft, then point at the ground. Green permits placement. Red means blocked. The opening viewpoint faces the protected clearing. Clear **Protect trail and clearing** to place manually there, or walk beyond it. This override applies to first-person editing only.
+2. Click for each copy. Press Escape once to return to selection, or choose Select an object. Click a visible mesh, choose Move and click its destination. Copy, Delete and Undo edit also work here. Undo edit covers changes in the current walk session. The regular map Undo can reach earlier project changes.
+3. Switch to Direct shot to preview your edited world. The timeline uses its own transforms. Choosing a different placed fox reframes the shot. Exit to Edit map to change layer settings or the source asset.
+
+![POV building](build.png)
 
 ## Walk inside and direct a shot
 
@@ -31,8 +41,8 @@ Choose **Walk inside** on the dashboard or in World Studio. This opens a WebGL 2
 
 ## Limits and testing
 
-The angled view uses projected mesh sprites, sorted by depth on a flat map. Plan uses circles. There is no free-flight camera, terrain picking, automatic collision avoidance or exact occlusion. The preview uses coordinates from the woodland experiment and approximate per-layer offsets. A click on a generated prop promotes it to a locked copy. Selecting a placement brush changes the current draft. A custom form is a revolved profile, not a general mesh editor. The walk preview uses the same placement coordinates and actual triangles on flat ground. It has no collision response, terrain following or obstacle avoidance. The distant ridge is decorative. Fireflies are projected from world positions onto a separate overlay, so glows may show through objects and run independently of the timeline. The map remains usable without WebGL 2. Export is a preview dialog only. Use the [woodland experiment](../experiments/woodland/README.md) for a real GLB.
+The angled view uses projected mesh sprites, sorted by depth on a flat map. Plan uses circles. There is no free-flight camera, terrain picking, automatic collision avoidance or exact occlusion. The preview uses coordinates from the woodland experiment and approximate per-layer offsets. A click on a generated prop promotes it to a locked copy. Selecting a placement brush changes the current draft. A custom form is a revolved profile, not a general mesh editor. The walk preview uses the same placement coordinates and actual triangles on flat ground. Walking uses acceleration, braking, subtle distance-based head motion and horizontal sliding around trunks, rocks and custom forms. Reduced-motion settings suppress the bob. The ground remains level. Actor paths and camera playback do not avoid obstacles. Mesh picking tests the triangles on click. Placement tests the ground plane with approximate radii and allows overlap with some props. Scene edits rebuild static geometry and a 1024² directional shadow map. The moving fox retains a contact shadow. The distant ridge is decorative. Fireflies are projected from world positions onto a separate overlay, so glows may show through objects and run independently of the timeline. The map remains usable without WebGL 2. Export is a preview dialog only. Use the [woodland experiment](../experiments/woodland/README.md) for a real GLB.
 
-Open the local URL with `?check` appended for a temporary smoke test. The title reports pass or failure. Chrome with GPU acceleration disabled passed 52 checks at each of 1366 × 768, 1024 × 720 and 420 × 800. Checks include controls, coordinate inversion, multi-placement, layer isolation, palette data, custom geometry, editing, undo, pose generation, visible glow pixels, movement, the dashboard entry point, shot controls and map preservation. They do not certify accessibility, touch support, animation timing or sustained performance. Rebuild the mesh snapshot with `node design/fixtures.mjs` from repository root.
+Open the local URL with `?check` appended for a temporary smoke test. The title reports pass or failure. Chrome with GPU acceleration disabled passed 68 checks at each of 1366 × 768, 1024 × 720 and 420 × 800. Checks include controls, coordinate inversion, multi-placement, layer isolation, palette data, custom geometry, editing, undo, pose generation, visible glow pixels, movement, the dashboard entry point, shot controls and map preservation. They do not certify accessibility, touch support, animation timing or sustained performance. The full check also covers first-person floor projection, picking, shifting a rock, undo, protection and stopping on an obstacle. Rebuild the mesh snapshot with `node design/fixtures.mjs` from repository root.
 
 For the next usability review ask participants to place two rocks, change only one, explain Shuffle and recover an earlier layout without help. Record mistaken clicks and whether the distinction between generated and locked items is clear. The founder's first review is recorded in [EVIDENCE.md](../EVIDENCE.md).

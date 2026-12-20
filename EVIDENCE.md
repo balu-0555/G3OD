@@ -82,6 +82,14 @@ Replaced the seed-first interface with Shuffle and a repeatable layout number. A
 
 Added a separate perspective camera, persistent fireflies at dusk and a temporary camera and actor timeline in the design study. Inspected a local Chrome screenshot. The initial synthetic keyboard test failed because its document target was not an element. Corrected the target and event handling, then verified forward movement and playback progression. Final software-rendered Chrome checks passed 52 assertions at each of three viewport sizes. See [walkthrough](design/README.md) and [limitations](design/ARCHITECTURE.md). No hardware benchmark or production release.
 
+## 09 · Editing in first person
+
+20 December 2026, started 10:29:59 UTC. Codex session context gpt-6.3-astra with low effort. Founder request excerpt — “let me place and move assets directly in POV without going back to the map”. Added Build here, motion damping, collision checks and cached directional shadows. A visual review showed that the opening clearing blocked placement. Added explicit manual override. The first test script failed from a duplicate local name. Corrected it and ran 68 assertions at each of 1366 × 768, 1024 × 720 and 420 × 800 with hardware acceleration disabled. [System samples during checks](design/pov-checks.csv) peaked at 54% CPU, 59.2% RAM and 55% busiest GPU engine.
+
+The short isolated headless Chrome run with default graphics settings completed the six-second shot at 960 × 458 internal resolution, reporting progress 1 and WebGL error 0. [Playback samples](design/pov-playback.csv) peaked at 53% CPU, 58.3% RAM and 9% busiest GPU engine, with at least 6,537 MiB free. These are whole-machine readings, not application-only, FPS or thermal measurements. Sampling around once per second can miss peaks. The browser editor does not continuously monitor hardware on its own.
+
+Reproduce on Windows with PowerShell 7 using `./design/guard.ps1 -Mode check` or `-Mode sample`. This creates an isolated Chrome profile and ends only that test tree. The guard stops at 80% sampled CPU, physical memory or busiest GPU engine, below 2,560 MiB available RAM, or on missing counters. This is a short smoke test. No sustained performance or user comfort claim follows from it.
+
 ## Future entries
 
 Record date, stage, task, prompt reference, visible model and effort, reason for choice, tools, decision, actual checks and outcomes, unresolved issues, artifact links and tested commit. Capture settings at the time of use. Keep plans separate from observed results. Redact private information before publication.

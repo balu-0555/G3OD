@@ -247,6 +247,13 @@ cv.onlostpointercapture=()=>drag=null
 new ResizeObserver(()=>{if(page!=='home')draw()}).observe(cv)
 render()
 if(location.hash==='#walk'){page='world';render();openWalk()}
+if(location.search==='?day')$('light').click()
+if(location.search==='?build'){$('buildTab').click();$('light').click();choose(initial(3))}
+if(location.search==='?sample'&&!$('walk').hidden){
+ $('play').click()
+ setTimeout(()=>console.info('POV sample '+JSON.stringify({progress,rendererReady:!!viewRenderer,
+   glError:viewRenderer.error(),size:[$('view').width,$('view').height]})),6800)
+}
 if(location.search==='?check'){
  const test=document.createElement('script')
  test.src='check.js';document.body.append(test)

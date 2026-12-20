@@ -7,7 +7,11 @@ let shot=shotDefaults(),eye,viewRenderer,progress=0,playing=false,walkTimer=0,th
 let lastBlank=null,look=null,needsLook=false
 const held=new Set()
 function openWalk(){
- stopFx()
+ stopFx();stopFeet();$('protect').checked=true;building=false;editFloor=historyStack.length
+ $('buildPane').hidden=$('buildBar').hidden=true
+ $('shotPane').hidden=$('timeline').hidden=false
+ $('buildTab').classList.remove('active');$('directTab').classList.add('active')
+ $('view').style.cursor='grab'
  if(lastBlank!==state.blank){shot=shotDefaults();lastBlank=state.blank}
  const animals=state.placed.filter(p=>p.asset.type===8)
  const chosen=animals.find(p=>p.id===state.selected)
@@ -98,7 +102,7 @@ function useActor(id){
 }
 function drawWalk(){
  if($('walk').hidden||!viewRenderer)return
- viewRenderer.frame(eye,actorPose(),shot.dusk)
+ viewRenderer.frame(renderedEye(),building?null:actorPose(),shot.dusk,marker())
  particles()
  $('time').value=progress*1000
  $('clock').textContent=(progress*shot.seconds).toFixed(1)+' / '+shot.seconds+' s'
@@ -107,7 +111,7 @@ function particles(){
  const cv=$('lights'),c=cv.getContext('2d'),W=cv.width,H=cv.height
  c.clearRect(0,0,W,H)
  if(!shot.glow)return
- const {sin,cos}=Math,t=elapsed
+ const {sin,cos}=Math,t=elapsed,height=renderedEye().h
  const fade=c.createRadialGradient(W/2,H/2,H*.28,W/2,H/2,Math.max(W,H)*.73)
  fade.addColorStop(0,'#0f193900');fade.addColorStop(1,'#08133188')
  c.fillStyle=fade;c.fillRect(0,0,W,H)
@@ -117,7 +121,7 @@ function particles(){
    const radius=i<190?7:26
    const x=radius*sin(i*8.35)+.33*cos(i+t*.9)-eye.x
    const z=radius*cos(i*3.13+i*.034)+.39*sin(i+t*.53)-eye.z
-   const y=.27+1.68*(.5+.5*sin(i*1.41))+.21*sin(i+t*1.2)-1.6
+   const y=.27+1.68*(.5+.5*sin(i*1.41))+.21*sin(i+t*1.2)-height
    const f=x*sin(eye.yaw)-z*cos(eye.yaw)
    const depth=f*cos(eye.pitch)+y*sin(eye.pitch)
    if(depth<.65||depth>12)continue
@@ -145,40 +149,24 @@ function tick(){
  if(document.hidden||$('walk').hidden)return
  const now=performance.now(),dt=Math.min(.15,(now-then)/1000)
  then=now;elapsed+=dt
- const sceneChanged=playing||look||held.size
+ const stepping=held.size||motion.x||motion.z||motion.turn||motion.bob
+ const sceneChanged=playing||look||stepping
  if(playing){
    pose(progress+dt/shot.seconds)
    if(progress>=1)pauseShot()
  }
- if(held.size){
-   const down=k=>Number(held.has(k))
-   eye.yaw+=(down('e')-down('q'))*dt*1.7
-   const f=down('w')-down('s'),r=down('d')-down('a')
-   const step=dt*3.1/Math.max(1,Math.hypot(f,r))
-   eye.x=clamp(eye.x+step*(Math.sin(eye.yaw)*f+Math.cos(eye.yaw)*r),-19.5,19.5)
-   eye.z=clamp(eye.z+step*(-Math.cos(eye.yaw)*f+Math.sin(eye.yaw)*r),-19.5,19.5)
- }
+ if(stepping&&!playing)walkStep(dt)
  if(sceneChanged||needsLook)drawWalk()
  else particles()
  needsLook=false
- if(held.size||playing||look||shot.glow)walkTimer=setTimeout(tick,held.size||playing||look?50:100)
+ if(stepping||playing||look||shot.glow)walkTimer=setTimeout(tick,stepping||playing||look?34:100)
 }
 function keepWalking(k){
  if(playing)pauseShot()
- if(!held.has(k)){
-   const d=.09
-   if(k==='q'||k==='e')eye.yaw+=k==='q'?-.045:.045
-   else{
-     const r=Number(k==='d')-Number(k==='a'),f=Number(k==='w')-Number(k==='s')
-     eye.x=clamp(eye.x+d*(Math.sin(eye.yaw)*f+Math.cos(eye.yaw)*r),-19.5,19.5)
-     eye.z=clamp(eye.z+d*(-Math.cos(eye.yaw)*f+Math.sin(eye.yaw)*r),-19.5,19.5)
-   }
-   needsLook=true
- }
  held.add(k);wake()
 }
 function resetMotion(){
- held.clear();look=null;pauseShot()
+ held.clear();stopFeet();look=null;pauseShot()
 }
 window.addEventListener('blur',()=>{if(!$('walk').hidden)resetMotion()})
 document.addEventListener('visibilitychange',()=>{
@@ -190,10 +178,11 @@ const keyName=k=>({ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',ArrowRight:'d'}[k]||k
 document.addEventListener('keydown',e=>{
  if($('walk').hidden||$('modal').open)return
  const k=keyName(e.key)
+ if(k==='escape'&&building&&(moving||brush||target)){choose();return}
  if(k==='escape'){if($('walk').classList.contains('clean'))cleanPreview(false);else closeWalk();return}
  if(k==='h'){cleanPreview(!$('walk').classList.contains('clean'));return}
  if(e.target.matches?.('select,input')&&(!'wasdqe'.includes(k)||k.length!==1))return
- if(k===' '&&!e.repeat){e.preventDefault();$('play').click()}
+ if(k===' '&&!building&&!e.repeat){e.preventDefault();$('play').click()}
  if(['w','a','s','d','q','e'].includes(k)){e.preventDefault();keepWalking(k)}
 })
 document.addEventListener('keyup',e=>held.delete(keyName(e.key)))
@@ -201,14 +190,24 @@ for(const b of document.querySelectorAll('[data-keypad]')){
  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keepWalking(b.dataset.keypad)}
  b.onlostpointercapture=()=>held.delete(b.dataset.keypad)
 }
+let downAt=null
 $('view').onpointerdown=e=>{
- pauseShot();look=[e.clientX,e.clientY];$('view').setPointerCapture(e.pointerId)
+ pauseShot();look=[e.clientX,e.clientY];downAt=look;pointer=null;$('view').setPointerCapture(e.pointerId)
 }
 $('view').onpointermove=e=>{
- if(!look)return
- eye.yaw-=(e.clientX-look[0])*.005
- eye.pitch=clamp(eye.pitch+(e.clientY-look[1])*.004,-1.12,1.1)
+ if(!look){
+   if(building&&(brush||moving)){pointer=[e.offsetX,e.offsetY];needsLook=true;wake()}
+   return
+ }
+ if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<4)return
+ downAt=null
+ eye.yaw-=(e.clientX-look[0])*.004
+ eye.pitch=clamp(eye.pitch+(e.clientY-look[1])*.0035,-1.12,1.1)
  look=[e.clientX,e.clientY];needsLook=true;wake()
+}
+$('view').onpointerup=e=>{
+ if(downAt&&building)buildClick(e.offsetX,e.offsetY)
+ downAt=look=null
 }
 $('view').onlostpointercapture=()=>look=null
 $('clean').onclick=()=>cleanPreview(!$('walk').classList.contains('clean'))
@@ -222,7 +221,7 @@ $('light').onclick=()=>{shot.dusk=!shot.dusk;updateControls();drawWalk()}
 $('recenter').onclick=()=>{resetMotion();pose(0);drawWalk()}
 $('play').onclick=()=>{
  if(playing){pauseShot();return}
- held.clear()
+ held.clear();stopFeet()
  pose(progress>=1?0:progress)
  playing=true;updateControls();wake()
 }
