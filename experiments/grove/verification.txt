@@ -1,0 +1,6 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+Linden nodes=1 mesh bounds=[P: (-1.697955, 0.0, -1.662994), S: (3.562691, 4.0, 3.293039)] triangles=472 material=<StandardMaterial3D#-9223372011990940305> colors=1416
+PASS Linden
+Grove nodes=200 mesh bounds=[P: (-1.697955, 0.0, -1.662994), S: (3.562691, 4.0, 3.293039)] triangles=472 material=<StandardMaterial3D#-9223372011688950414> colors=1416
+PASS Grove

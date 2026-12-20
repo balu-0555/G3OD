@@ -1,0 +1,94 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>G3OD WebGL2 instancing probe</title>
+<canvas width="1280" height="720"></canvas>
+<img src="/wait" hidden>
+<script>
+async function run(){
+  const gl=document.querySelector('canvas').getContext('webgl2',{antialias:true})
+  const program=gl.createProgram()
+  function shader(type,source){
+    const shader=gl.createShader(type)
+    gl.shaderSource(shader,'#version 300 es\n'+source)
+    gl.compileShader(shader)
+    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader))
+    gl.attachShader(program,shader)
+  }
+  shader(gl.VERTEX_SHADER,`
+    layout(location=0) in vec3 position;
+    layout(location=1) in vec3 normal;
+    layout(location=2) in vec3 pigment;
+    layout(location=3) in vec4 pose;
+    layout(location=4) in vec2 yaw;
+    uniform float orbit;
+    out vec3 color;
+    mat2 rot(float c,float s){return mat2(c,-s,s,c);}
+    void main(){
+      vec3 p=position*pose.w, n=normal;
+      p.xz=rot(yaw.x,yaw.y)*p.xz;
+      n.xz=rot(yaw.x,yaw.y)*n.xz;
+      p+=pose.xyz;
+      p.xz=rot(cos(orbit),sin(orbit))*p.xz;
+      gl_Position=vec4(p.x/40.,(.67*p.y-.74*p.z)/22.5,(-.74*p.y-.67*p.z)/50.,1.);
+      color=sqrt(pigment*(.46+.64*max(0.,dot(n,normalize(vec3(.4,.8,.3))))));
+    }`)
+  shader(gl.FRAGMENT_SHADER,`
+    precision highp float;
+    in vec3 color;
+    out vec4 pixel;
+    void main(){pixel=vec4(color,1.);}`)
+  gl.linkProgram(program)
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program))
+  gl.useProgram(program)
+  const bytes=await (await fetch('Grove.glb')).arrayBuffer()
+  const size=new DataView(bytes).getUint32(12,true)
+  const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,size)))
+  function attribute(i,width,data,divisor=0){
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
+    gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW)
+    gl.enableVertexAttribArray(i)
+    gl.vertexAttribPointer(i,width,gl.FLOAT,false,0,0)
+    gl.vertexAttribDivisor(i,divisor)
+  }
+  doc.bufferViews.forEach((v,i)=>attribute(i,3,new Float32Array(bytes,28+size+v.byteOffset,v.byteLength/4)))
+  attribute(3,4,new Float32Array(doc.nodes.flatMap(n=>[...n.translation,n.scale[0]])),1)
+  attribute(4,2,new Float32Array(doc.nodes.flatMap(n=>{
+    const [,s,,c]=n.rotation
+    return [c*c-s*s,2*s*c]
+  })),1)
+  const orbit=gl.getUniformLocation(program,'orbit')
+  gl.enable(gl.DEPTH_TEST)
+  gl.clearColor(.78,.86,.83,1)
+  const frame=()=>new Promise(resolve=>requestAnimationFrame(()=>resolve(performance.now())))
+  function draw(t){
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+    gl.uniform1f(orbit,t*.00010472)
+    gl.drawArraysInstanced(gl.TRIANGLES,0,doc.accessors[0].count,doc.nodes.length)
+  }
+  const ext=gl.getExtension('WEBGL_debug_renderer_info')
+  const report={browser:navigator.userAgent,renderer:ext&&gl.getParameter(ext.UNMASKED_RENDERER_WEBGL),
+    samples:gl.getParameter(gl.SAMPLES),instances:doc.nodes.length,triangles:doc.nodes.length*doc.accessors[0].count/3,
+    width:gl.drawingBufferWidth,height:gl.drawingBufferHeight,readyMs:performance.now(),runs:[]}
+  for(let i=0;i<60;i++)draw(await frame())
+  const pixels=new Uint8Array(1280*720*4)
+  gl.readPixels(0,0,1280,720,gl.RGBA,gl.UNSIGNED_BYTE,pixels)
+  report.darkPixels=pixels.filter((v,i)=>i%4===0&&v<150).length
+  if(report.darkPixels<1000) throw Error('Empty frame')
+  for(let k=0;k<3;k++){
+    let start=await frame(),prev=start
+    const intervals=[]
+    do {
+      draw(prev-start)
+      const now=await frame()
+      intervals.push(+(now-prev).toFixed(3))
+      prev=now
+    } while(prev-start<60000)
+    if(gl.isContextLost()||gl.getError()) throw Error('GL error')
+    const sorted=[...intervals].sort((a,b)=>a-b)
+    report.runs.push({frames:intervals.length,ms:prev-start,fps:1000*intervals.length/(prev-start),
+      p95:sorted[Math.ceil(.95*sorted.length)-1],intervals})
+  }
+  return report
+}
+run().catch(e=>({error:String(e)})).then(data=>fetch('/report',{method:'POST',body:JSON.stringify(data)}))
+</script>

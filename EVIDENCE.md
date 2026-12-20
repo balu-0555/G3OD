@@ -24,6 +24,38 @@ Founder excerpt — “Use focused experiments where necessary rather than exces
 
 Baseline 81e7073. Codex, GPT-6 family in context, exact model and effort unavailable. No subagents. GitHub connector confirmed repositories but file reads failed. Read public trees and pinned source via GitHub API and raw files. Reviewed competition page and platform documentation. Ran independent Node assertions and a local Chrome probe. See [results and limitations](FEASIBILITY.md). No upstream code installed, copied into the project or executed. No production implementation or benchmark claims.
 
+## 04 · Grove experiment and submission requirements
+
+20 December 2026. Founder prompt excerpt — “Generate a polished stylized low-poly tree, test 200 instances on our hardware and verify both individual asset and scene exports in Godot. Keep it separate from production code.”
+
+The founder supplied the submission form text. Prepare one evidence file under 10 MB, a public repository with source, Git history, AGENTS.md and tests, and a live URL or runnable release with setup instructions. Include the release link prominently in the repository. Enter personal account fields only in the submission form. No submission performed. The supplied text does not expressly resolve third-party reuse.
+
+### Session record correction
+
+Local Codex turn context and event counters became available during the experiment. These supersede earlier availability notes. All four turns recorded gpt-6.3-astra with low reasoning effort. No evidence of deliberate model switching. No subagents. Values below are cumulative snapshots, including cached inputs. Do not sum rows or infer cost.
+
+| Turn on 20 Dec 2026 | UTC start to finish | Input | Cached input | Output | Total |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Discovery | 08:44:14–08:46:44 | 119226 | 111316 | 3878 | 123104 |
+| Planning | 08:55:50–08:59:03 | 340243 | 323626 | 8826 | 349069 |
+| Source review | 09:02:25–09:08:10 | 1286545 | 1251061 | 18661 | 1305206 |
+| Grove | 09:14:12–ongoing | pending | pending | pending | pending |
+
+Keep the redacted transcript snapshot outside Git. Refresh after the current response and before submission. Distinguish actual model settings from proposed future effort choices. Keep public prompts, responses, timestamps, usage, capability evidence and result links. Exclude system instructions, private reasoning, raw tool payloads and identifiers. Check redactions and file size manually before upload.
+
+### Lifecycle coverage
+
+| Stage | Evidence | Outstanding |
+| --- | --- | --- |
+| Understand | DISCOVERY.md, competing tool review | Observe actual target users |
+| Plan | MVP.md, VALIDATION.md, scope decision | Confirm remaining assumptions |
+| Build | [Isolated tree and GLB experiment](experiments/grove/README.md) | Production workstation |
+| Test | Node geometry assertions, Chrome WebGL probe, Godot checks | Full product matrix |
+| Review | Detected tilted base and overexposed preview, corrected both | Production review and regression checks |
+| Document | Reproduction steps and original prompt records | Release instructions |
+| Ship | Pending | Publish reviewed source, runnable release and test fresh setup |
+| Automate | Repeatable local checks | Establish and demonstrate repeatable release checks or CI |
+
 ## Future entries
 
 Record date, stage, task, prompt reference, visible model and effort, reason for choice, tools, decision, actual checks and outcomes, unresolved issues, artifact links and tested commit. Capture settings at the time of use. Keep plans separate from observed results. Redact private information before publication.
