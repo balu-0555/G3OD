@@ -76,6 +76,12 @@ Codex inspected existing geometry and placement fixtures, prepared a [clickable 
 
 Replaced the seed-first interface with Shuffle and a repeatable layout number. Added dashboard choices, multiple placements, navigation, colour picking and a profile editor. Explored a fox walk and fireflies without committing to production animation scope. Used existing mesh fixtures, code editing, local browser automation, software-rendered screenshot inspection and 36 checks at each of three sizes. See [design notes](design/README.md) and [scope decisions](design/ARCHITECTURE.md). No production engine or hardware benchmark ran.
 
+## 08 · First-person review and shot direction
+
+20 December 2026, started 10:17:55 UTC. Session context recorded gpt-6.3-astra with low effort. Founder feedback clarified “we move around inside the world like a pov thing” and reported difficulty finding fireflies. The first navigation design missed that need.
+
+Added a separate perspective camera, persistent fireflies at dusk and a temporary camera and actor timeline in the design study. Inspected a local Chrome screenshot. The initial synthetic keyboard test failed because its document target was not an element. Corrected the target and event handling, then verified forward movement and playback progression. Final software-rendered Chrome checks passed 52 assertions at each of three viewport sizes. See [walkthrough](design/README.md) and [limitations](design/ARCHITECTURE.md). No hardware benchmark or production release.
+
 ## Future entries
 
 Record date, stage, task, prompt reference, visible model and effort, reason for choice, tools, decision, actual checks and outcomes, unresolved issues, artifact links and tested commit. Capture settings at the time of use. Keep plans separate from observed results. Redact private information before publication.

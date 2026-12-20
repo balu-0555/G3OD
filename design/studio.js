@@ -50,6 +50,19 @@ function facesFor(a,phase=null){
  }
  return faces
 }
+function shadeFor(a,f){
+    let rgb=f.slice(9)
+    const leaf=a.type===8?rgb[0]>100&&rgb[2]<80:a.type>=3?true:a.type===2?rgb[0]>145&&rgb[2]<130:rgb[1]>rgb[0]
+
+    if(a.tint&&leaf){
+      const k=.35+Math.max(...rgb)/280
+      rgb=[1,3,5].map(i=>parseInt(a.tint.slice(i,i+2),16)*k)
+    }else if(a.palette&&leaf){
+      const hex=palettes[a.palette][Math.min(2,Math.floor(Math.max(...rgb)/90))]
+      rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))
+    }
+    return rgb
+}
 function tree(c,a,x,y,unit,yaw){
   const faces=facesFor(a,c===ctx&&fx&&page==="asset"?performance.now()*.007:null),h=heights[a.type]
   const scale=unit*a.height/h, pitch=c===ctx?.16:.28
@@ -67,16 +80,8 @@ function tree(c,a,x,y,unit,yaw){
     return {pts,depth,f}
   }).sort((a,b)=>a.depth-b.depth)
   for(const {pts:[A,B,C],f} of tris){
-    let rgb=f.slice(9)
-    const leaf=a.type===8?rgb[0]>100&&rgb[2]<80:a.type>=3?true:a.type===2?rgb[0]>145&&rgb[2]<130:rgb[1]>rgb[0]
+    const rgb=shadeFor(a,f)
     const light=1+.19*Math.sin((A[0]+B[1]+C[0])*.06)
-    if(a.tint&&leaf){
-      const k=.35+Math.max(...rgb)/280
-      rgb=[1,3,5].map(i=>parseInt(a.tint.slice(i,i+2),16)*k)
-    }else if(a.palette&&leaf){
-      const hex=palettes[a.palette][Math.min(2,Math.floor(Math.max(...rgb)/90))]
-      rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))
-    }
     c.fillStyle=c.strokeStyle='rgb('+rgb.map(n=>Math.round(n*light)).join(',')+')'
     c.beginPath();c.moveTo(...A);c.lineTo(...B);c.lineTo(...C);c.closePath();c.lineWidth=.65;c.fill();c.stroke()
   }
@@ -176,14 +181,7 @@ function world(W,H){
    ctx.ellipse(mark.x,mark.y,mark.r+5,(mark.r+5)*cam.pitch,0,0,Math.PI*2);ctx.stroke()
    oval(mark.x,mark.y-mark.h-10,6,'#f5ffb0',1)
  }
- if(fx){
-   const t=performance.now()/1000
-   for(let i=0;i<65;i++){
-     const [x,y]=project(8*Math.sin(i*1.7+t*.15),9*Math.cos(i*2.1+t*.18))
-     const Y=y-u*(1+.6*Math.cos(i+t))
-     oval(x,Y,8,'#fffc7880',1);oval(x,Y,2.2,'#fffecd',1)
-   }
- }
+
 }
 function draw(){
   const W=cv.clientWidth,H=cv.clientHeight

@@ -5,8 +5,8 @@ function home(){
  <p>Build a single asset or compose a world. Move between both studios at any time.</p>
  <div class="choices">
  <article class="hero"><span class="micro">Sample woodland &nbsp; · &nbsp; 40 × 40 m</span><h2>Fern Hollow</h2>
- <p>Explore a winding trail through 1,440 plants and rocks.</p>
- ${button((state.blank?'Open woodland':'Enter World Studio')+icon('right'),'sample','primary')}</article>
+ <p>Walk the trail at dusk and direct a fox through the fireflies.</p>
+ ${button('Walk inside'+icon('right'),'sample','primary')}</article>
  <div class="starts">
  <article><span class="micro">Asset Studio</span><h2>Design an asset</h2><p>Shape trees, stones and custom forms.</p>${button('Open assets '+icon('right'),'asset','outline')}</article>
  <article><span class="micro">World Studio</span><h2>Blank terrain</h2><p>Place objects freely on an open map.</p>${button(state.blank?'Return to map':'Start blank '+icon('right'),'blank','outline')}</article></div></div>
@@ -40,7 +40,7 @@ function worldPanel(){
  `<details ${advanced?'open':''}><summary>Advanced controls</summary>
  <div class="row">Layout number <input aria-label="Layout number" id="layout" class="number" type="number" min="0" max="99999" value="${state.seeds[k]}"></div>
  <p>This number repeats the arrangement of ${layers[k].toLowerCase()}. Shuffle picks the next number. Your hand-placed objects stay put.</p></details>`)+
- '<hr><h3>Effects study</h3>'+button(fx?'Stop fireflies':'Preview fireflies · 5s','fx','wide outline')
+ '<hr>'+button('✦ Fireflies & animation','walk','wide outline')
 }
 function render(message){
  const homePage=page==='home',asset=page==='asset'
@@ -51,12 +51,12 @@ function render(message){
  toast(message||(homePage?'Local design study · Changes last until reload.':asset?'Drag to rotate. Use the colour square for a custom tint.':'Drag to pan · Scroll to zoom · Q / E to turn · Esc to select'))
  if(homePage){$('home').innerHTML=home();return}
  $('library').innerHTML='<h2>'+(asset?'Asset library':'Place objects')+'</h2>'+
- (asset?'':button(icon('add')+'Current draft','place','outline wide')+'<p>Pick a brush and click the map.</p>')+list(asset?'type':'brush')
+ (asset?'':button('Walk inside','walk','primary wide')+button(icon('add')+'Current draft','place','outline wide')+'<p>Pick a brush and click the map.</p>')+list(asset?'type':'brush')
  document.querySelectorAll('.thumb').forEach((c,i)=>tree(c.getContext('2d'),initial(i),46,90,(i===8?32:i===3?24:i===4?28:68)/heights[i],.25))
  $('details').innerHTML=asset?assetPanel():worldPanel()
  $('details').querySelector('details')?.addEventListener('toggle',e=>advanced=e.target.open)
  $('top').innerHTML=asset?'<span class="tag">'+icon('asset')+' Shape preview</span>':
- '<div class="pill">'+button('Select','select',tool==='select'?'active':'')+button('Explore','explore',cam.pitch!==1?'active':'')+button('Plan','plan',cam.pitch===1?'active':'')+'</div>'
+ '<div class="pill">'+button('Select','select',tool==='select'?'active':'')+button('Angled','explore',cam.pitch!==1?'active':'')+button('Plan','plan',cam.pitch===1?'active':'')+'</div>'
  $('top').innerHTML+='<div class="pill">'+(asset?'':button('↶','left','','aria-label="Turn left"')+button('↷','right','','aria-label="Turn right"'))+button('−','out','','aria-label="Zoom out"')+button(icon('frame'),'fit','','aria-label="Reset view"')+button('+','in','','aria-label="Zoom in"')+'</div>'
  $('bottom').innerHTML=asset?'<span class="tag" id="tris">'+facesFor(state.asset).length+' triangles</span><span class="tag">Drag to rotate</span>':
  '<span class="tag">'+(state.blank?'Blank terrain':'Fern Hollow')+' · '+((state.blank?0:1440)-state.hidden.length+state.placed.length)+' objects</span><span class="tag">'+(tool==='place'?'Place '+names[state.asset.type]:tool==='move'?'Move selected':'Pan / Select')+'</span>'
@@ -80,6 +80,7 @@ $('export').onclick=()=>dialog('Export preview','<p>This design study does not c
 function switchProject(blank){
  if(blank!==state.blank){save();state={...fresh(blank),asset:state.asset};resetCam()}
  page='world';tool='select';render()
+ if(!blank)openWalk()
 }
 function resetCam(){cam={x:0,z:0,yaw:0,pitch:.61,span:state.blank?52:30};zoom=1;angle=.25}
 function zoomBy(factor){
@@ -125,11 +126,13 @@ document.addEventListener('click',e=>{
  const action=e.target.closest('[data-do]')?.dataset.do
  if(!action)return
  const i=Number(action.at(-1))
+ if(!$('walk').hidden)closeWalk()
  if(action==='reset'){location.reload();return}
  if(action==='one'||action==='full'){
    $('sheet').innerHTML='<h1>'+(action==='one'?names[(page==='asset'?state.asset:selected().asset).type]:'Woodland')+'.glb</h1><p>'+(action==='one'?'One upright object centred at its base.':'Ground and individual named objects sharing meshes.')+'</p><p>Preview only · No file created</p>'
    return
  }
+ if(action==='walk'){openWalk();return}
  if(action==='fx'){
    if(fx)stopFx()
    else{fx=performance.now()+5000;effect()}
@@ -207,7 +210,7 @@ function pan(dx,dy){
  cam.x=clamp(x,-20,20);cam.z=clamp(z,-20,20)
 }
 document.addEventListener('keydown',e=>{
- if(e.target.tagName==='INPUT'||$('modal').open||page==='home')return
+ if(!$('walk').hidden||e.target.tagName==='INPUT'||$('modal').open||page==='home')return
  const k=e.key.toLowerCase()
  if(e.ctrlKey&&k==='z'){e.preventDefault();undo();return}
  if(page!=='world')return
@@ -243,6 +246,7 @@ cv.onpointerup=e=>{
 cv.onlostpointercapture=()=>drag=null
 new ResizeObserver(()=>{if(page!=='home')draw()}).observe(cv)
 render()
+if(location.hash==='#walk'){page='world';render();openWalk()}
 if(location.search==='?check'){
  const test=document.createElement('script')
  test.src='check.js';document.body.append(test)

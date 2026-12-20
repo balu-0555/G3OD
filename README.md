@@ -6,6 +6,10 @@ An offline-first procedural asset and environment workstation in development for
 
 ## Explore the studio design
 
+![First-person shot preview](design/walk.png)
+
+Choose **Walk inside** to enter Fern Hollow at dusk. Drag to look, move with WASD and play the sample camera and fox shot. WebGL 2 is required for this view. Edit map returns to the layout tools.
+
 Open [design/index.html](design/index.html) locally from a downloaded copy of this repository. Follow the [walkthrough](design/README.md) to navigate and paint a map, shape and tint assets, or preview the fox and fireflies. The offline mockup uses illustrative previews and has no file export. Read the [architecture proposal](design/ARCHITECTURE.md).
 
 ## Try the woodland experiment

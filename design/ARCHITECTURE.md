@@ -1,5 +1,15 @@
 # Product architecture proposal · 01
 
+## Revision 03 · Edit the world, walk through it, direct a shot
+
+The founder expected first-person navigation and could not locate the short firefly effect. Navigation and shot design now share one perspective viewport. Angled and Plan remain editing modes. Dusk and persistent firefly controls appear on the initial walk screen. The interactive mockup remains separate from production.
+
+The composition uses the current map, a temporary camera track, one actor reference, two endpoints per track and a duration. Preview poses do not mutate placement records. The camera interpolates the shortest yaw and eases between poses. The selected fox gets an articulated walk cycle tied to distance. Other objects stay in a static vertex buffer. This prototype expands repeated meshes for simple rendering. Keep the production instancing proposal.
+
+The WebGL 2 draw surface is limited to 960 × 640. Timed playback and walking request up to 20 updates per second. With only fireflies moving, the overlay updates at about 10 Hz without redrawing geometry. Hidden tabs pause. These are scheduling limits, not benchmark results.
+
+Next decision to test with users: can one map serve a playable environment and a short animation without duplicating assets? Prioritize saveable takes, collision-aware movement and deterministic effects timing before a general animation editor. Test standalone game export and rendered video as separate deliverables. Neither is a new commitment for the competition.
+
 ## Revision 02 · Founder feedback
 
 The charcoal and lime theme, two studios, project dashboard and expandable advanced settings were accepted. This update supersedes the first study's single-landmark and still-image interaction model. The rest of this document retains the production proposal.

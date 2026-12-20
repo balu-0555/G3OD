@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>G3OD · Fern Hollow — design study</title>
 <link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="walk.css">
 <header>
   <div class="brand"><svg viewBox="0 0 32 32" width="31" aria-hidden="true"><path fill="#c4ee89" d="M16 1 30 9 16 17 2 9Z"/><path fill="#7bb88c" d="M2 11 15 19V31L2 23Z"/><path fill="#b1d677" d="M17 19 30 11V17L22 22V25L30 20V23L17 31Z"/></svg>G3OD</div>
   <button class="project" data-do="home">Projects</button>
@@ -19,10 +20,49 @@
   </section>
   <aside id="details"></aside>
 </main>
+<section id="walk" hidden aria-label="Walk inside and direct a shot">
+ <div id="screen">
+  <canvas id="view" tabindex="0" aria-label="First person woodland. Drag to look, WASD to move."></canvas>
+  <canvas id="lights" aria-hidden="true"></canvas>
+  <div id="walkTools">
+   <button id="backMap">← Edit map</button>
+   <button id="glow" aria-pressed="true">✦ Fireflies</button>
+   <button id="light">Dusk</button>
+   <button id="clean">Clean view</button>
+   <button id="recenter">Reset view</button>
+  </div>
+  <div id="pads"><button data-keypad="w">↑</button><div><button data-keypad="a">←</button><button data-keypad="s">↓</button><button data-keypad="d">→</button></div></div>
+  <p id="walkHint">WASD to walk · Drag to look around</p>
+ </div>
+ <aside id="director">
+  <h3>Scene director</h3>
+  <h1>One shot</h1>
+  <p>Walk to a viewpoint, aim, then save that end of the shot.</p>
+  <hr>
+  <h3>Camera</h3>
+  <div class="row"><button id="camA" class="outline">Set start</button><button id="camB" class="outline">Set end</button></div>
+  <hr>
+  <h3>Actor</h3>
+  <select id="actor" aria-label="Actor"></select>
+  <p id="actorHelp">Set each point four metres ahead of you.</p>
+  <div class="row"><button id="foxA" class="outline">Set start</button><button id="foxB" class="outline">Set end</button></div>
+  <hr>
+  <label class="row">Duration <select id="duration"><option value="3">3 seconds</option><option value="6" selected>6 seconds</option><option value="10">10 seconds</option></select></label>
+  <button id="defaults" class="wide">Restore demo shot</button>
+  <p>Preview only · The map stays unchanged.</p>
+ </aside>
+ <div id="timeline">
+  <button id="play" class="primary">▶ Play shot</button>
+  <input type="range" id="time" aria-label="Shot playhead" min="0" max="1000" value="0">
+  <output id="clock">0.0 / 6 s</output>
+ </div>
+</section>
 <footer><span><i></i>Offline prototype</span><span id="hint" role="status"></span><button id="reset">Reset demo</button></footer>
 <dialog id="modal"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="sheet"></div></dialog>
 <script src="fixtures.js"></script>
 <script src="fox.js"></script>
 <script src="studio.js"></script>
+<script src="perspective.js"></script>
+<script src="walk.js"></script>
 <script src="interaction.js"></script>
 </html>
