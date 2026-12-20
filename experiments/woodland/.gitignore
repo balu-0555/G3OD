@@ -1,0 +1,5 @@
+.godot/
+*.import
+*.uid
+*.tmp
+Woodland.glb

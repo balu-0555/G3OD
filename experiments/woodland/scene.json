@@ -1,0 +1,15 @@
+{
+  "bytes": 1831684,
+  "placements": 1440,
+  "triangles": 80295,
+  "counts": {
+    "Linden": 25,
+    "Fir": 80,
+    "Aspen": 20,
+    "Granite": 65,
+    "Hazel": 100,
+    "Sedge": 920,
+    "Daisy": 230,
+    "Meadow": 1
+  }
+}

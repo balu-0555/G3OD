@@ -1,0 +1,41 @@
+Horizontal bounds [
+  1.9313702880717198,
+  1.4763124744472325,
+  1.2575109789869041,
+  1.0336542929593047,
+  0.8183518839647967,
+  0.32,
+  0.3173976173491269
+]
+PASS replay, unique IDs, radii, 12800 terrain centroids, 150 rerolls, five isolation checks, count prefixes, terrain reprojection
+{
+  bytes: 1831684,
+  placements: 1440,
+  triangles: 80295,
+  counts: {
+    Linden: 25,
+    Fir: 80,
+    Aspen: 20,
+    Granite: 65,
+    Hazel: 100,
+    Sedge: 920,
+    Daisy: 230,
+    Meadow: 1
+  }
+}
+{
+  bytes: 1831684,
+  placements: 1440,
+  triangles: 80295,
+  counts: {
+    Linden: 25,
+    Fir: 80,
+    Aspen: 20,
+    Granite: 65,
+    Hazel: 100,
+    Sedge: 920,
+    Daisy: 230,
+    Meadow: 1
+  }
+}
+PASS two byte-identical exports 59a9039eb98843210277ea52cbcd53117b34570b130e9936b183c2fbec0ed4e0
