@@ -70,6 +70,12 @@ The public history uses a GitHub no-reply address. Original local commits 81e707
 
 Codex inspected existing geometry and placement fixtures, prepared a [clickable study](design/README.md), captured both screens in software-rendered Chrome and inspected the screenshots. Corrected a wrapped viewport label, grid cutoff and restoration of the standalone draft after editing a landmark. The browser test passed 18 assertions at each of three viewport sizes. No hardware benchmark, user study or production implementation. [Decisions and open questions](design/ARCHITECTURE.md).
 
+## 07 · Founder usability feedback and design iteration
+
+20 December 2026, started 10:00:10 UTC. Local session records show gpt-6.3-astra, low effort. Founder feedback included “i dont understand what placement seed is” and a request to move around and place objects. This is one founder review, separate from independent user validation.
+
+Replaced the seed-first interface with Shuffle and a repeatable layout number. Added dashboard choices, multiple placements, navigation, colour picking and a profile editor. Explored a fox walk and fireflies without committing to production animation scope. Used existing mesh fixtures, code editing, local browser automation, software-rendered screenshot inspection and 36 checks at each of three sizes. See [design notes](design/README.md) and [scope decisions](design/ARCHITECTURE.md). No production engine or hardware benchmark ran.
+
 ## Future entries
 
 Record date, stage, task, prompt reference, visible model and effort, reason for choice, tools, decision, actual checks and outcomes, unresolved issues, artifact links and tested commit. Capture settings at the time of use. Keep plans separate from observed results. Redact private information before publication.

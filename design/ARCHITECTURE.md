@@ -1,5 +1,15 @@
 # Product architecture proposal · 01
 
+## Revision 02 · Founder feedback
+
+The charcoal and lime theme, two studios, project dashboard and expandable advanced settings were accepted. This update supersedes the first study's single-landmark and still-image interaction model. The rest of this document retains the production proposal.
+
+- Start with a sample, an empty terrain or an asset. Keep navigation reversible and label temporary work. File-backed projects remain a production requirement.
+- Use Shuffle as the primary action. Put the repeatable layout number and its explanation in Advanced. Keep direct colour picking visible. Only shape complexity should change topology.
+- Separate camera view, active brush and placement records. Convert clicks through the inverse camera transform. Keep manual placements outside the generated streams. Selecting a generated object currently locks it. Test whether users expect explicit locking instead.
+- The design study uses on-demand Canvas drawing with bounded sprite caching. Short effects request about 12 updates per second and stop when hidden. The production viewport still requires engine evaluation.
+- Treat profile modelling, a procedural fox pose and fireflies as small experiments. Retain source parameters independently from generated triangles. Before accepting animation scope, test skeletal export, playback, runtime costs and game engine compatibility. General character creation and a VFX timeline are outside the agreed MVP.
+
 Decision status is proposed for founder review. Scope follows [MVP 02](../MVP.md). The browser remains the first integration candidate. The use of HTML and Canvas in this mockup does not select the production renderer, application framework or delivery format.
 
 ## Interaction decisions

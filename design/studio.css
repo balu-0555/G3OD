@@ -1,4 +1,28 @@
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+#home{overflow:auto;background:radial-gradient(ellipse at 20% 0,#28392e,transparent 70%),#141917}
+.homeWrap{max-width:1120px;margin:auto;padding:clamp(24px,6vh,72px) 5%}
+#home h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px}
+#home p{font-size:14px}
+.choices{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin:26px 0}
+.choices article{border:1px solid #404c45;border-radius:16px;padding:24px;background:#212825}
+.choices .hero{background:linear-gradient(0deg,#0d1914 0%,#09180fc9 26%,transparent 80%),url(../experiments/woodland/canopy.png) center/cover;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:290px}
+#home h2{font-size:22px;margin:6px 0}
+#home .hero h2{font-size:31px}
+#home .hero p{color:#d6dfda}
+#home .micro{color:#c0ef91}
+#home article button{margin-top:18px;padding:11px 18px}
+.starts{display:grid;gap:16px}
+details{border-block:1px solid var(--line);margin:15px 0;padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:14px}
+details p{margin-top:10px}
+input[type=color]{border:1px solid #778377;padding:2px;border-radius:6px;background:transparent;height:32px;width:70px}
+#library .item{padding:5px 7px}
+#library .thumb{height:45px;width:42px}
+#library>p{margin:7px 0}
+#details .item{padding:6px 9px}
+@media(max-width:800px){.choices{grid-template-columns:1fr}.homeWrap .row{flex-wrap:wrap}header .project{display:flex;padding:4px;font-size:12px}.actions{gap:2px}header .actions button{padding:6px}}
 :root{color-scheme:dark;--ink:#e9eee9;--dim:#a1ada7;--lime:#c0ef91;--line:#343b39;--panel:#1c2120;--well:#141917}
 body{margin:0;background:var(--well);color:var(--ink);font:14px/1.45 "Segoe UI",sans-serif;display:grid;grid-template-rows:62px 1fr 34px;height:100dvh;min-height:620px}
 header,footer,.row,button,nav,.actions,.brand,.tag,.pill{display:flex;align-items:center;gap:9px}

@@ -1,26 +1,26 @@
-# G3OD · Two studios, one project
+# G3OD · Interactive design study 02
 
-**Design review 01 · 20 December 2026.** This is an offline interaction study. Open [index.html](index.html) locally after downloading the repository. No installation, local server, account or package manager required. Keep the repository folders together for the two reference images.
+Open [index.html](index.html) locally from the downloaded repository. Refresh any already open tab. No install, network connection or server required. Start from the sample, a blank 40 m square map or an asset draft. Projects returns to this screen. This prototype keeps one temporary project at a time. Reload clears it.
 
-## Try the handoff
+![Projects](home.png)
 
-1. Choose Silver Fir. Drag across the preview to rotate, change height or foliage, and choose **Place in world**.
-2. Find the numbered marker in **Plan**. Click to move it away from the trail. Clicking the clearing or edge should explain why the move was blocked.
-3. Select **Shrubs** and reroll. Compare the marker and trees before and after. Use Undo or Ctrl+Z.
-4. Choose **Edit this tree**. Try another shape and **Apply to landmark**, then return to Asset Studio. Your standalone draft should still be there.
-5. Open **Export** in each studio. Check which object, pivot and surroundings you expect. Close the preview without writing a file.
+## Try it
+
+1. Open Blank terrain. Choose Granite in the left panel. Click several times on the map to add copies. Try placing trees, grass, daisies and shrubs. Escape or Select stops painting.
+2. Drag to pan, scroll to zoom and turn with Q/E or the curved arrows. WASD pans. Plan gives an overhead view. Explore returns to an angled view. The frame icon resets the camera.
+3. Click an object to lock it against shuffles. Choose Move object, then click a destination. Duplicate arms a brush. Editing in Asset Studio changes only the chosen object on Apply. Cancel restores your draft. Use Undo or Ctrl+Z to reverse changes.
+4. In Asset Studio click the colour square for a custom tint. For Custom form adjust the three radii and open Advanced controls to change the number of sides. Three rings with side walls and caps give six triangles per side. Existing species have fixed mesh topology. Resizing or recolouring them preserves their triangle count.
+5. Choose Red fox, try a different coat, change Tail length under Advanced and preview the walk. Place a static copy in the world. Try the five-second firefly overlay in World Studio.
+6. Return to Projects and open Fern Hollow. Choose a layer and Shuffle. Layout number is the seed for that layer. Enter its previous number under Advanced to recover the previous generated arrangement with the same project settings. Locked copies remain. The sample protects the path and clearing. Blank terrain has no internal restrictions.
 
 ![Asset Studio](asset.png)
 ![World Studio](world.png)
+![Fox study](fox.png)
 
-## Fidelity and limits
+## Limits and testing
 
-Asset Studio draws a small 2D projection of three existing experiment meshes. Dragging, zoom, seed variation, size, palette and placement are interactive approximations. Species-specific shape controls, orbit elevation and real materials are future work. World Studio opens with reference Godot renders. **Canopy** and **Trail** always show the original woodland. **Plan** sketches changes using a subset of real placement data plus illustrative ground cover. It uses a conservative placement guard and a single landmark. It does not resolve collisions with existing trees. The mock reroll moves symbols and does not invoke the terrain generator. Counts are labelled as original values.
+The angled view uses projected mesh sprites, sorted by depth on a flat map. Plan uses circles. There is no free-flight camera, terrain picking, automatic collision avoidance or exact occlusion. The preview uses coordinates from the woodland experiment and approximate per-layer offsets. A click on a generated prop promotes it to a locked copy. Selecting a placement brush changes the current draft. A custom form is a revolved profile, not a general mesh editor. Fox motion is a pose preview. Fireflies are an overlay. Neither is a rig, path controller or animation export. Export is a preview dialog only. Use the [woodland experiment](../experiments/woodland/README.md) for a real GLB.
 
-There is no file persistence, geometry export, live 3D viewport or production code here. Reset or reload discards changes. The earlier [woodland experiment](../experiments/woodland/README.md) produces actual GLB output. See [architecture](ARCHITECTURE.md) for the proposed implementation.
+Open the local URL with `?check` appended for a temporary smoke test. The title reports pass or failure. Chrome with GPU acceleration disabled passed 36 checks at each of 1366 × 768, 1024 × 720 and 420 × 800. Checks include controls, coordinate inversion, multi-placement, layer isolation, palette data, custom geometry, editing, undo, pose generation and effects toggles. They do not certify accessibility, touch support, animation timing or sustained performance. Rebuild the mesh snapshot with `node design/fixtures.mjs` from repository root.
 
-## Review protocol
-
-Use this prototype with five prospective users before finalizing workflow. Give them the goal of placing a custom tree, changing surrounding shrubs, revising only that tree and identifying both export choices. Avoid pointing out the tabs or Plan. Record errors, time until first placement, accidental replacements, misunderstood locks and whether users expect the stills to update. Ask what they believe will change before pressing Apply. Provisional goal is four of five completing unaided and zero unintended edits to other trees. No user study has been conducted.
-
-Open index.html with `?check` appended to the local URL for the automated smoke test. The page title reports the result. Checks exercise temporary state only. Chrome headless with GPU disabled passed 18 assertions at each of 1366 × 768, 1024 × 720 and 420 × 800. This covers sidebar overflow and key state transitions. It does not establish touch usability, keyboard completeness, accessibility conformance or GPU performance. Rebuild the small geometry snapshot only when needed with `node design/fixtures.mjs` from repository root.
+For the next usability review ask participants to place two rocks, change only one, explain Shuffle and recover an earlier layout without help. Record mistaken clicks and whether the distinction between generated and locked items is clear. The founder's first review is recorded in [EVIDENCE.md](../EVIDENCE.md).

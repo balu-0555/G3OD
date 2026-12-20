@@ -6,7 +6,7 @@ An offline-first procedural asset and environment workstation in development for
 
 ## Explore the studio design
 
-Open [design/index.html](design/index.html) locally from a downloaded copy of this repository. Try the [guided handoff](design/README.md) from a standalone tree to a locked woodland landmark. This offline mockup uses illustrative previews and has no file export. Read the [architecture proposal](design/ARCHITECTURE.md).
+Open [design/index.html](design/index.html) locally from a downloaded copy of this repository. Follow the [walkthrough](design/README.md) to navigate and paint a map, shape and tint assets, or preview the fox and fireflies. The offline mockup uses illustrative previews and has no file export. Read the [architecture proposal](design/ARCHITECTURE.md).
 
 ## Try the woodland experiment
 
