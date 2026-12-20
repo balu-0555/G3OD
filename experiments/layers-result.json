@@ -1,0 +1,25 @@
+{
+  "node": "v24.19.0",
+  "recipe": {
+    "version": 1,
+    "seeds": {
+      "trees": 11,
+      "rocks": 22,
+      "bushes": 33,
+      "grass": 44
+    }
+  },
+  "seedOnlyBytes": 68,
+  "gzipBytes": 83,
+  "replay": true,
+  "bushIsolation": true,
+  "extraTreeShiftsRocks": {
+    "shared": true,
+    "separate": false
+  },
+  "cpuMicroseconds": {
+    "user": 0,
+    "system": 0
+  },
+  "processPeakRssKiB": 37056
+}

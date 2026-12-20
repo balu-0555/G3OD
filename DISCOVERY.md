@@ -1,5 +1,7 @@
 # G3OD discovery record 001
 
+Historical snapshot. The founder subsequently approved the direction. [MVP](MVP.md), [validation](VALIDATION.md) and [technical evaluation](FEASIBILITY.md) supersede earlier assumptions on delivery, deadlines and benchmark scope.
+
 ## Status
 
 Proposed direction, awaiting founder agreement. No code, user interviews, product trials or hardware benchmarks. The workspace was empty and Git reported no repository. The judging weights come from the founder. Official submission and evidence requirements remain unverified.

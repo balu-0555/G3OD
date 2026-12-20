@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>G3OD feasibility probe</title>
+<pre id="result"></pre>
+<script>
+// Standalone capability check. No network, imported code or product assets.
+const gl = document.createElement('canvas').getContext('webgl2')
+const ext = gl?.getExtension('WEBGL_debug_renderer_info')
+const report = {
+  browser: navigator.userAgent, protocol: location.protocol,
+  webgl2: !!gl, renderer: ext && gl.getParameter(ext.UNMASKED_RENDERER_WEBGL),
+  workerAPI: typeof Worker, serviceWorkerAPI: !!navigator.serviceWorker,
+  pickerAPI: typeof showSaveFilePicker, webgpuAPI: !!navigator.gpu
+}
+const start = performance.now()
+// Dummy interleaved float buffers, not geometry or rendering.
+report.trials = [100000, 500000, 2000000].map(triangles => {
+  const bytes = triangles * 3 * 8 * 4
+  const samples = []
+  for (let i = 0; i < 5; i++) {
+    const t = performance.now()
+    const a = new Uint8Array(bytes)
+    a.fill(1)
+    const b = structuredClone(a, {transfer: [a.buffer]})
+    if (a.byteLength || b[bytes - 1] !== 1) throw Error('transfer failed')
+    samples.push(+(performance.now() - t).toFixed(2))
+  }
+  return {triangles, bytes, allocateFillTransferMs: samples}
+})
+report.probeMs = performance.now() - start
+document.getElementById('result').textContent = JSON.stringify(report)
+</script>

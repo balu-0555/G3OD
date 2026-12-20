@@ -1,0 +1,48 @@
+{
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "protocol": "file:",
+  "webgl2": true,
+  "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x0000164C) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "workerAPI": "function",
+  "serviceWorkerAPI": true,
+  "pickerAPI": "function",
+  "webgpuAPI": true,
+  "trials": [
+    {
+      "triangles": 100000,
+      "bytes": 9600000,
+      "allocateFillTransferMs": [
+        2,
+        2,
+        2.3,
+        2.3,
+        2.2
+      ]
+    },
+    {
+      "triangles": 500000,
+      "bytes": 48000000,
+      "allocateFillTransferMs": [
+        6,
+        18.9,
+        20.5,
+        7.4,
+        13.1
+      ]
+    },
+    {
+      "triangles": 2000000,
+      "bytes": 192000000,
+      "allocateFillTransferMs": [
+        99,
+        41.7,
+        56.2,
+        89.3,
+        31.2
+      ]
+    }
+  ],
+  "probeMs": 394.59999999403954,
+  "cpuName": "AMD Ryzen 5 5500U with Radeon Graphics         ",
+  "gpuName": "AMD Radeon(TM) Graphics"
+}
