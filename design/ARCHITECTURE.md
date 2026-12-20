@@ -1,0 +1,61 @@
+# Product architecture proposal · 01
+
+Decision status is proposed for founder review. Scope follows [MVP 02](../MVP.md). The browser remains the first integration candidate. The use of HTML and Canvas in this mockup does not select the production renderer, application framework or delivery format.
+
+## Interaction decisions
+
+| Decision | Why | Consequence |
+| --- | --- | --- |
+| One open project, two tabs | Keep the world and standalone draft available through a handoff | Switching tabs preserves selection, viewport and drafts. No project conversion. |
+| Fixed left collection, central viewport, right inspector | Keep spatial controls consistent as the task changes | The collection changes from recipes to layers. The inspector always names its editing target. |
+| Place a locked copy by default | A layout should survive experiments on a source tree | Editing one placement creates a new recipe revision. Existing placements keep their original references. Bulk updates require a separate explicit action later. |
+| Distinguish the source draft from a landmark edit | A world revision should never overwrite an unfinished standalone asset | Apply changes only the selected placement. Cancel discards the edit. Restore the draft after both. |
+| Plan for precision, perspective for appearance | A trail width or protected radius is easier to inspect from above | Production views share one live scene. Still images are a prototype concession. |
+| Contextual export with named targets | Prevent accidentally exporting an entire world when one tree is needed | Show filename, included objects, scale, triangle count and validation state before writing. |
+| One project undo history | A placement crosses both studios | Each drag, placement, reroll or Apply is one reversible edit. Camera changes stay out of history. |
+
+## Boundaries and data flow
+
+```text
+Asset inspector      World inspector / Plan
+         \             /
+      Project commands + undo
+                |
+     Versioned recipe document ---- local save / reopen
+                |
+        Change classification
+       /                     \
+  Mesh and material cache    Terrain and placement worker
+       \                     /
+       Resolved scene with stable IDs
+        /                         \
+Instanced preview             GLB export snapshot
+```
+
+The project owns recipes. A mesh is derived data and can be discarded. The viewport and exporter consume the same resolved transforms, materials and geometry. Keep renderer-specific objects out of saved recipes. Begin with local modules and a single worker only for measured blocking work. Avoid a backend, plugin system, external CDN or second rendering engine for the MVP.
+
+| Record | Persist |
+| --- | --- |
+| Project | Schema version, generator versions, units in metres, referenced recipe revisions and optional world |
+| Asset revision | ID, family, shape seed, dimensions, family parameters and appearance seed or palette |
+| World | Bounds, terrain seed, independent layer seeds and counts, constraints, triangle budget |
+| Placement override | Stable placement ID, pinned revision, transform, locked state and explicit removals |
+| Session only | Draft edit target, selected layer, per-tab camera, undo history, pending jobs, GPU buffers |
+
+A standalone project needs no world. Placing its first asset should offer an empty clearing or an existing local project. Production placement follows a cursor ghost, checks the footprint and requires a confirming click. Escape cancels. A project embeds the referenced recipe definitions so it remains portable when source files move. Deduplicate equivalent revisions on save.
+
+## Update rules
+
+- **Appearance** changes only colours or material data. **Shape** invalidates the affected mesh and bounds. Recheck clearance before accepting a larger crown.
+- **Placement seed** changes only the selected unlocked layer. Use stable candidate IDs and per-layer streams independent of array order. Preserve unrelated transforms. Skip conflicts and report unmet density.
+- **Terrain** updates ground geometry and elevation for affected unlocked props. If a locked transform would float, block Apply and offer to cancel or explicitly reproject. Never silently change a lock.
+- **Constraints and budgets** validate before committing. Preview conflicts, preserve the previous valid scene, and provide Undo. Report partial generation with requested and achieved counts.
+- **Save and export** use an immutable committed snapshot. Offer Apply or Cancel for pending edits. Asset GLBs use a local base pivot and visible scale. Scene GLBs retain named nodes and shared meshes. Exclude editor helpers. A write failure keeps the project and prior valid file intact.
+
+## Resource discipline
+
+Draw on change and pause when hidden. Default to 30 FPS during interaction on the reference laptop. Use instancing, bound preview resolution, defer optional tools and reclaim unused geometry. Coalesce slider input, tag worker results by project revision and discard stale responses. Keep essential generators and export available after offline setup. Prefer reduced shadows before sacrificing layout fidelity. Hardware profiling belongs in explicit tests. Browser access to system CPU and GPU counters is not assumed.
+
+## Before implementation
+
+Validate copy versus linked-edit expectations with users. Compare browser offline restart, export fidelity and peak memory against the existing fixtures. Select a wrapper only if file handling or offline recovery needs it. Preserve the existing [validation gates](../VALIDATION.md). No technology choice is finalized by the design study.

@@ -64,6 +64,12 @@ The founder identified GPU saturation during the original run. Verified exit, do
 
 The public history uses a GitHub no-reply address. Original local commits 81e7073, 704688d and 7497285 map to 95c9809, d5fc37c and 1427fb6 with identical trees, subjects and timestamps. The original history and private evidence transcript stay local.
 
+## 06 · Product architecture and interaction study
+
+20 December 2026, started 09:46:01 UTC. Founder excerpt — “I want to see how Asset Studio and World Studio will look and work together before we start production coding.” Local turn context recorded gpt-6.3-astra with low effort. No model switch or delegated agents. Previous woodland turn ended at 09:43:00 UTC with cumulative totals of 5,965,428 input tokens including 5,882,570 cached, 47,869 output and 6,013,297 total.
+
+Codex inspected existing geometry and placement fixtures, prepared a [clickable study](design/README.md), captured both screens in software-rendered Chrome and inspected the screenshots. Corrected a wrapped viewport label, grid cutoff and restoration of the standalone draft after editing a landmark. The browser test passed 18 assertions at each of three viewport sizes. No hardware benchmark, user study or production implementation. [Decisions and open questions](design/ARCHITECTURE.md).
+
 ## Future entries
 
 Record date, stage, task, prompt reference, visible model and effort, reason for choice, tools, decision, actual checks and outcomes, unresolved issues, artifact links and tested commit. Capture settings at the time of use. Keep plans separate from observed results. Redact private information before publication.

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G3OD · Fern Hollow — design study</title>
+<link rel="stylesheet" href="studio.css">
+<header>
+  <div class="brand"><svg viewBox="0 0 32 32" width="31" aria-hidden="true"><path fill="#c4ee89" d="M16 1 30 9 16 17 2 9Z"/><path fill="#7bb88c" d="M2 11 15 19V31L2 23Z"/><path fill="#b1d677" d="M17 19 30 11V17L22 22V25L30 20V23L17 31Z"/></svg>G3OD</div>
+  <span class="project">Fern Hollow</span>
+  <nav id="tabs" aria-label="Studios"></nav>
+  <div class="actions"><button id="undo" title="Undo last change (Ctrl+Z)" aria-label="Undo"></button><button id="export">Export…</button></div>
+</header>
+<main>
+  <aside id="library"></aside>
+  <section id="stage" aria-label="Preview">
+    <canvas id="preview" width="1100" height="1000" aria-label="Design preview"></canvas>
+    <div id="top"></div><div id="bottom"></div>
+  </section>
+  <aside id="details"></aside>
+</main>
+<footer><span><i></i>Offline prototype</span><span id="hint" role="status"></span><button id="reset">Reset demo</button></footer>
+<dialog id="modal"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="sheet"></div></dialog>
+<script src="fixtures.js"></script>
+<script src="studio.js"></script>
+</html>
